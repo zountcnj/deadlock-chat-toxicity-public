@@ -1,0 +1,30 @@
+/* Modern: rounded tiles on black under one block of vermilion, with oversized lettering. */
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap");
+:root{color-scheme:dark;--bg:#0c0b0d;--field:#29272c;--menu:#29272c;--hover:#29272c;--line:transparent;--ink:#fbf8f5;--soft:#b3aeb6;--on:#fbf8f5;--on-ink:#0c0b0d;
+  --toxic:#93a81c;--slur:#d6456f;--swear:#9a83e0;--r:22px;--bar:22px;--tip:11px;--body:Onest,"Segoe UI",sans-serif;--display:Unbounded,Onest,sans-serif}
+body{font-size:16px}
+h1{font-weight:800;font-size:clamp(34px,7vw,84px);line-height:1;letter-spacing:-.03em;max-width:none}
+h2{font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-.01em}
+.in{padding:0 clamp(10px,1.6vw,20px)}
+header{padding:20px 0 0}
+header .in>*{padding-inline:clamp(20px,3vw,40px)}
+header .in{gap:0;position:relative}
+header .in::before{content:"";position:absolute;z-index:-1;inset:0 clamp(10px,1.6vw,20px);background:#ff5a36;border-radius:36px}
+header,header p{color:#170603}
+h1{padding-top:clamp(28px,5vw,64px)}header p{padding-top:20px;font-weight:500}
+nav{padding-block:20px 16px}
+.bar>.in{padding-block:14px}
+.bar{background:linear-gradient(#0c0b0d 80%,#0c0b0d00)}
+.seg{background:var(--field);border-radius:99px;padding:4px}
+.seg button,.seg button:first-child,.seg button:last-child{border-radius:99px;margin:0;border:0;min-height:44px;background:none}
+.seg button[aria-pressed=true]{background:var(--on)}
+main section{padding:0 0 16px}
+.two{gap:16px}
+.panel{background:#1b1a1d;border-radius:36px;padding:clamp(20px,2.6vw,36px)}
+.row,.word{border-radius:16px}
+.track i{border-radius:var(--tip)}
+.track b{background:#fff}
+.word i{height:6px;border-radius:3px}
+.pick li{border-radius:14px}
+#about .panel{background:none}
+@media(max-width:860px){.two{gap:16px}}

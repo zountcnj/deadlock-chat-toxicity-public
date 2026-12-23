@@ -1,0 +1,28 @@
+/* Retro: an 8-bit arcade screen. */
+/* DotGothic16 has clear digits but wide Cyrillic, so it is loaded for Latin only and Pixelify Sans covers the rest. */
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&display=swap&text=%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%20%E2%80%A2%E2%80%9C%E2%80%9D%E2%80%93%E2%80%99");
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap");
+:root{color-scheme:dark;--bg:#100829;--field:#100829;--menu:#1d1147;--hover:#33207a;--line:#6a4fe0;--ink:#fff8e0;--soft:#bdb0f2;--on:#ffd93b;--on-ink:#1a0d40;
+  --toxic:#93a81c;--slur:#ee3f8f;--swear:#8a7bff;--r:0px;--bar:16px;--tip:0px;--body:DotGothic16,"Pixelify Sans","Courier New",monospace;--display:"Press Start 2P","Courier New",monospace}
+body{font-size:17px;font-variant-ligatures:none;background:
+  radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/140px 170px,radial-gradient(circle,#ffd93b 1px,transparent 1.5px) 60px 90px/190px 230px,
+  radial-gradient(circle,#ee3f8f 1px,transparent 1.5px) 110px 40px/260px 210px,var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000001f 2px 4px)}
+h1,h2{font-weight:400;line-height:1.5}
+h1{font-size:clamp(20px,3.5vw,38px);max-width:26ch;margin-inline:auto;color:#ffd93b;text-shadow:4px 4px 0 #ee3f8f}
+h2{font-size:clamp(14px,1.7vw,18px);color:#ffd93b}
+h3{color:#ff8fc0}
+header{padding:52px 0 32px;text-align:center}
+header p{margin-inline:auto}nav{justify-content:center}
+nav b{color:#ffd93b}nav b::before{content:"▶";margin-right:6px;font-size:13px}
+.bar{background:#1d1147;border-block:4px solid var(--line)}
+.bar>.in{justify-content:center}
+select,button{border-width:2px}
+.two{gap:36px}
+.panel{background:#1d1147;padding:26px;margin:4px;box-shadow:0 -4px var(--line),0 4px var(--line),-4px 0 var(--line),4px 0 var(--line)}
+.track i,.word i{border-radius:0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,#0000 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,#0000 6px 8px)}
+.word i{height:6px}
+.row[aria-pressed=true],.word[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--on)}
+.val small,.none,.word .t em{font-size:15px}
+.pick ul{box-shadow:6px 6px 0 #0008}
+@media(max-width:600px){.panel{padding:18px 12px}}

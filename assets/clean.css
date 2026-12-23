@@ -1,0 +1,23 @@
+/* Clean: white space, hairlines and one typeface. */
+@import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap");
+:root{color-scheme:light;--bg:#fff;--field:#fff;--menu:#fff;--hover:#f5f5f4;--line:#dededc;--ink:#161616;--soft:#666663;--on:#161616;--on-ink:#fff;
+  --toxic:#7b9400;--slur:#c9265c;--swear:#6a5be0;--r:8px;--bar:8px;--tip:4px;--body:"Golos Text","Helvetica Neue",sans-serif;--display:var(--body)}
+body{font-size:16px}
+.in{max-width:1120px}
+h1{font-weight:500;font-size:clamp(32px,4.6vw,48px);letter-spacing:-.025em;max-width:22ch}
+h2{font-weight:500;font-size:22px;letter-spacing:-.01em}h3{font-weight:600;font-size:16px}
+header{padding:clamp(40px,8vw,96px) 0 32px}
+header p{font-size:17px}
+nav{color:var(--soft);font-size:15px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav b{color:var(--ink);font-weight:600}
+.bar{background:#fffffff2;border-bottom:1px solid var(--line)}
+main section{padding:clamp(36px,5vw,64px) 0}
+.two{gap:72px}
+#heroes .panel,#about .panel{border-top:1px solid var(--line);padding-top:clamp(32px,5vw,56px)}
+main #heroes,main #about{padding-top:0}
+.row{border-bottom:1px solid #efefed;padding-inline:4px}
+.row[aria-pressed=true],.word[aria-pressed=true]{box-shadow:none;background:var(--hover);font-weight:600}
+.word{border-radius:var(--r)}.word .t{font-weight:500}.word i{height:2px;background:#c9c9c6}
+.track b{top:calc(100% + 3px);height:1px;opacity:.55}
+.track u{border-left:1px solid #a5a5a1}
+.pick ul{box-shadow:0 10px 30px #0000001a}
+@media(max-width:860px){.two{gap:56px}}
