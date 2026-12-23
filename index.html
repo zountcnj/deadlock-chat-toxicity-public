@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deadlock chat toxicity</title>
 <meta name="description" content="Which words Deadlock players use in text chat, and how toxic each rank and hero is.">
-<link rel="stylesheet" href="assets/base.css?v=fdfce211f3">
-<link rel="stylesheet" href="assets/clean.css?v=fdfce211f3">
+<link rel="stylesheet" href="assets/base.css?v=30d92fbdee">
+<link rel="stylesheet" href="assets/clean.css?v=30d92fbdee">
 </head>
 <body data-measure="toxic" data-root="">
 <header><div class="in">
@@ -31,13 +31,15 @@
   </div>
   <div class="panel">
     <h2 id="wordsTitle"></h2>
-    <p class="sub">Choose a word to see which heroes say it.</p>
+    <p class="sub">Choose a word to see which heroes say it.<span id="scrollHint" hidden> Scroll the chart sideways for more.</span></p>
     <div class="tools">
+      <div class="seg" role="group" aria-label="Word view" id="view"><button data-v="list">List</button><button data-v="hist">Histogram</button></div>
       <label class="f" for="kind">Show <select id="kind"><option value="">All words</option><option value="s">Slurs</option><option value="i">Insults</option><option value="w">Swearing</option></select></label>
       <label class="check"><input type="checkbox" id="common"> Include common words</label>
       <label class="check"><input type="checkbox" id="uncensor"> Uncensor slurs</label>
     </div>
     <div class="words" id="words"></div>
+    <p class="legend" id="legend" hidden></p>
     <button id="more" hidden>Show more words</button>
   </div>
 </div></section>
@@ -62,7 +64,7 @@
 </div></div></section>
 </main>
 <div id="tip" role="status" hidden></div>
-<script src="assets/stats.js?v=fdfce211f3"></script>
-<script src="assets/app.js?v=fdfce211f3"></script>
+<script src="assets/stats.js?v=30d92fbdee"></script>
+<script src="assets/app.js?v=30d92fbdee"></script>
 </body>
 </html>

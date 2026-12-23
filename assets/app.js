@@ -5,7 +5,7 @@ const S=window.DEADLOCK_STATS, ROOT=document.body.dataset.root, $=id=>document.g
 const F=Object.fromEntries(S.cellFields.map((f,i)=>[f,i]));
 const NAME={toxic:'sent a toxic message',slur:'used a slur',swear:'swore'};
 const KIND={s:'slur',i:'insult',w:'swearing'};
-const state={rank:'',hero:'',measure:'toxic',word:'',kind:'',common:false,uncensor:false,small:false,shown:PAGE};
+const state={rank:'',hero:'',measure:'toxic',word:'',kind:'',common:false,uncensor:false,small:false,view:'list',shown:PAGE};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=n=>n.toLocaleString('en');
 const plural=(n,w)=>num(n)+' '+w+(n===1?'':'s');
@@ -37,6 +37,7 @@ const emptyRow=(key,label,n,pressed)=>`<li><button class="row" data-key="${esc(k
 const scale=list=>Math.max(.02,...list.map(e=>Math.min(1,range(e.k,e.n)[1])));
 const total=g=>[...g.values()].reduce((a,e)=>({n:a.n+e.n,k:a.k+e.k}),{n:0,k:0});
 
+let lastFilters='';
 function draw(){
   document.body.dataset.measure=state.measure;
   const rankName=state.rank===''?'':S.tiers[state.rank], heroName=state.hero===''?'':S.heroes[state.hero];
@@ -60,9 +61,19 @@ function draw(){
   const ok=S.cells.map(c=>inRank(c)&&inHero(c));
   let list=S.words.map(([w,k,c])=>{let uses=0,ppl=0;for(let i=0;i<c.length;i+=3)if(ok[c[i]]){uses+=c[i+1];ppl+=c[i+2]}return{w,k,uses,ppl}})
     .filter(x=>x.uses&&(state.kind?x.k===state.kind:state.common||x.k!=='c')).sort((a,b)=>b.uses-a.uses||b.ppl-a.ppl);
-  const top=list[0]?.uses||1;
+  const top=list[0]?.uses||1,hist=state.view==='hist',page=list.slice(0,state.shown);
   $('wordsTitle').textContent=`Most used ${state.kind?{s:'slurs',i:'insults',w:'swear words'}[state.kind]:'words'}${rankName?` in ${rankName}`:''}${heroName?` by ${heroName}`:''}`;
-  $('words').innerHTML=list.slice(0,state.shown).map(x=>`<button class="word" data-word="${esc(x.w)}" aria-pressed="${x.w===state.word}" data-tip="${esc(`Used ${plural(x.uses,'time')} by ${plural(x.ppl,'player')}`)}"><span class="t" dir="auto">${esc(mask(x.w,x.k))}${KIND[x.k]?`<em>${KIND[x.k]}</em>`:''}</span><span class="n">${num(x.uses)}</span><i class="${KIND[x.k]?x.k:''}" style="width:${x.uses/top*100}%"></i></button>`).join('')||'<p class="none">None found with these filters.</p>';
+  const tipFor=x=>`${hist?`“${mask(x.w,x.k)}”${KIND[x.k]?` (${KIND[x.k]})`:''}: used`:'Used'} ${plural(x.uses,'time')} by ${plural(x.ppl,'player')}`;
+  const attrs=x=>`data-word="${esc(x.w)}" aria-pressed="${x.w===state.word}" data-tip="${esc(tipFor(x))}"`;
+  const box=$('words'),filters=[state.rank,state.hero,state.kind,state.common,state.view].join();
+  box.className=hist&&page.length?'hist':'words';
+  box.innerHTML=page.map(x=>hist?`<button class="col" ${attrs(x)}><span class="n">${num(x.uses)}</span><i class="${KIND[x.k]?x.k:''}" style="height:${x.uses/top*220}px"></i><span class="t" dir="auto">${esc(mask(x.w,x.k))}</span></button>`:`<button class="word" ${attrs(x)}><span class="t" dir="auto">${esc(mask(x.w,x.k))}${KIND[x.k]?`<em>${KIND[x.k]}</em>`:''}</span><span class="n">${num(x.uses)}</span><i class="${KIND[x.k]?x.k:''}" style="width:${x.uses/top*100}%"></i></button>`).join('')||'<p class="none">None found with these filters.</p>';
+  if(filters!==lastFilters){box.scrollLeft=0;lastFilters=filters}
+  $('scrollHint').hidden=!hist||box.scrollWidth<=box.clientWidth;
+  const kinds=Object.keys(KIND).filter(k=>page.some(x=>x.k===k));
+  $('legend').hidden=!hist||!kinds.length;
+  $('legend').innerHTML=kinds.map(k=>`<span><i class="${k}"></i>${KIND[k][0].toUpperCase()+KIND[k].slice(1)}</span>`).join('')+(page.some(x=>!KIND[x.k])?'<span><i></i>Other</span>':'');
+  for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v===state.view);
   $('more').hidden=list.length<=state.shown;
 
   // Heroes
@@ -133,6 +144,7 @@ $('speakers').textContent=S.minSpeakers;
 $('kind').onchange=e=>set({kind:e.target.value,shown:PAGE});
 for(const c of['common','uncensor','small'])$(c).onchange=e=>set({[c]:e.target.checked});
 $('measure').onclick=e=>{const m=e.target.dataset.m;if(m)set({measure:m,word:''})};
+$('view').onclick=e=>{const v=e.target.dataset.v;if(v)set({view:v})};
 $('reset').onclick=()=>set({rank:'',hero:'',shown:PAGE});
 $('more').onclick=()=>set({shown:state.shown+PAGE});
 $('clearWord').onclick=()=>set({word:''});

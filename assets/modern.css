@@ -28,3 +28,4 @@ main section{padding:0 0 16px}
 .pick li{border-radius:14px}
 #about .panel{background:none}
 @media(max-width:860px){.two{gap:16px}}
+.col i{border-radius:8px 8px 0 0}.col{border-radius:12px}

@@ -26,3 +26,5 @@ select,button{border-width:2px}
 .val small,.none,.word .t em{font-size:15px}
 .pick ul{box-shadow:6px 6px 0 #0008}
 @media(max-width:600px){.panel{padding:18px 12px}}
+.col i{-webkit-mask:repeating-linear-gradient(0deg,#000 0 6px,#0000 6px 8px);mask:repeating-linear-gradient(0deg,#000 0 6px,#0000 6px 8px)}
+.legend i{border-radius:0}.col[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--on)}

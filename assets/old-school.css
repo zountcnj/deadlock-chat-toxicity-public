@@ -7,7 +7,7 @@ header,main section{padding:20px 0 0}main{padding-bottom:28px}
 header .in{gap:0}
 .panel{background:#c0c0c0;box-shadow:var(--out);padding:4px 4px 16px}
 .panel>:not(h2){margin-inline:14px}
-.panel .rows,.panel .words{background:#fff;box-shadow:var(--sunk);padding:8px}
+.panel .rows,.panel .words,.panel .hist{background:#fff;box-shadow:var(--sunk);padding:8px}
 h2,header .in::before{display:block;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:700 15px/1.3 var(--body);padding:7px 10px;text-wrap:wrap}
 header .in::before{content:"deadlock_chat.exe";margin:4px 4px 0}
 header .in{max-width:1176px;background:#c0c0c0;box-shadow:var(--out);padding:0 0 4px}
@@ -24,9 +24,9 @@ select,.pick button{background:#fff;box-shadow:var(--sunk)}
 .pick button::before{content:"▼";position:absolute;right:9px;z-index:1;font-size:10px}
 .pick ul{top:100%;padding:0;border:1px solid #000;box-shadow:3px 3px 0 #0006}
 :focus-visible{outline:1px dotted #000;outline-offset:-5px}
-.row,.word{box-shadow:none}
-.row[aria-pressed=true],.word[aria-pressed=true]{background:#000080;color:#fff;box-shadow:none}
-.row[aria-pressed=true] small,.word[aria-pressed=true] :is(.n,em){color:#fff}
+.row,.word,.col{box-shadow:none}
+.row[aria-pressed=true],.word[aria-pressed=true],.col[aria-pressed=true]{background:#000080;color:#fff;box-shadow:none}
+.row[aria-pressed=true] small,:is(.word,.col)[aria-pressed=true] :is(.n,em){color:#fff}
 .track{background:#fff;box-shadow:0 0 0 1px #808080}
 .track i{-webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,#0000 9px 11px);mask:repeating-linear-gradient(90deg,#000 0 9px,#0000 9px 11px)}
 .track b{background:#000;opacity:1}

@@ -21,3 +21,5 @@ main #heroes,main #about{padding-top:0}
 .track u{border-left:1px solid #a5a5a1}
 .pick ul{box-shadow:0 10px 30px #0000001a}
 @media(max-width:860px){.two{gap:56px}}
+:is(.col,.legend) i:not(.s,.i,.w){background:#b4b4b0}
+.col .t{font-weight:500}.col[aria-pressed=true]{box-shadow:none}
