@@ -28,7 +28,8 @@ function group(by,h,keep){
 }
 const inRank=c=>state.rank===''||c[F.tier]===+state.rank, inHero=c=>state.hero===''||c[F.hero]===+state.hero;
 
-const rankLabel=key=>{const i=key===''?'':icon('ranks',key);return `<span class="name">${i?`<img src="${ROOT}assets/icons/${i}.webp" alt="" width="28" height="28">`:'<span class="noicon"></span>'}${esc(key===''?'All ranks':S.tiers[key])}</span>`};
+const nameWithIcon=(name,file)=>`<span class="name">${file?`<img src="${ROOT}assets/icons/${file}.webp" alt="" width="28" height="28">`:'<span class="noicon"></span>'}${esc(name)}</span>`;
+const rankLabel=key=>key===''?nameWithIcon('All ranks',''):nameWithIcon(S.tiers[key],icon('ranks',key));
 function barRow({key,label,e,max,avg,pressed}){
   const thin=e.n<MIN,p=e.n?e.k/e.n:0,[lo,hi]=e.n?range(e.k,e.n):[0,0],w=x=>Math.min(100,x/max*100);
   const tip=`${num(e.k)} of ${plural(e.n,'player')}. Likely range ${pct(lo)} to ${pct(hi)}.`;
@@ -91,7 +92,7 @@ function draw(){
   $('heroNote').hidden=!held;$('small').parentElement.hidden=!held;
   $('heroNote').textContent=good.length?`${plural(held,'hero').replace('heros','heroes')} held back: each needs at least ${MIN} players with these filters.`
     :`No hero has the ${MIN} players needed for a fair comparison${rankName?` in ${rankName}`:''} yet. The most so far is ${most}.`;
-  $('heroRows').innerHTML=vis.map(r=>barRow({...r,label:`<span>${esc(r.label)}</span>`,max:hm,avg,pressed:String(r.key)===state.hero})).join('');
+  $('heroRows').innerHTML=vis.map(r=>barRow({...r,label:nameWithIcon(r.label,icon('heroes',r.key)),max:hm,avg,pressed:String(r.key)===state.hero})).join('');
   $('clearWord').hidden=!wd;$('clearWord').textContent=wd?`Stop filtering by “${shown}”`:'';
 
   for(const b of $('measure').children)b.setAttribute('aria-pressed',b.dataset.m===state.measure);
