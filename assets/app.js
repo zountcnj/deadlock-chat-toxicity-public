@@ -28,12 +28,13 @@ function group(by,h,keep){
 }
 const inRank=c=>state.rank===''||c[F.tier]===+state.rank, inHero=c=>state.hero===''||c[F.hero]===+state.hero;
 
+const rankLabel=key=>{const i=key===''?'':icon('ranks',key);return `<span class="name">${i?`<img src="${ROOT}assets/icons/${i}.webp" alt="" width="28" height="28">`:'<span class="noicon"></span>'}${esc(key===''?'All ranks':S.tiers[key])}</span>`};
 function barRow({key,label,e,max,avg,pressed}){
   const thin=e.n<MIN,p=e.n?e.k/e.n:0,[lo,hi]=e.n?range(e.k,e.n):[0,0],w=x=>Math.min(100,x/max*100);
   const tip=`${num(e.k)} of ${plural(e.n,'player')}. Likely range ${pct(lo)} to ${pct(hi)}.`;
-  return `<li><button class="row${thin?' thin':''}" data-key="${esc(key)}" aria-pressed="${pressed}" data-tip="${esc(tip)}"><span>${esc(label)}</span><span class="track"><i style="width:${w(p)}%"></i><b style="left:${w(lo)}%;width:${w(hi)-w(lo)}%"></b>${avg==null?'':`<u style="left:${w(avg)}%"></u>`}</span><span class="val">${pct(p)} <small>of ${num(e.n)}</small></span></button></li>`;
+  return `<li><button class="row${thin?' thin':''}" data-key="${esc(key)}" aria-pressed="${pressed}" data-tip="${esc(tip)}">${label}<span class="track"><i style="width:${w(p)}%"></i><b style="left:${w(lo)}%;width:${w(hi)-w(lo)}%"></b>${avg==null?'':`<u style="left:${w(avg)}%"></u>`}</span><span class="val">${pct(p)} <small>of ${num(e.n)}</small></span></button></li>`;
 }
-const emptyRow=(key,label,n,pressed)=>`<li><button class="row" data-key="${esc(key)}" aria-pressed="${pressed}" data-tip="Needs ${MIN} players"><span>${esc(label)}</span><span class="none">Not enough data yet</span><span class="val"><small>${plural(n,'player')}</small></span></button></li>`;
+const emptyRow=(key,label,n,pressed)=>`<li><button class="row" data-key="${esc(key)}" aria-pressed="${pressed}" data-tip="Needs ${MIN} players">${label}<span class="none">Not enough data yet</span><span class="val"><small>${plural(n,'player')}</small></span></button></li>`;
 const scale=list=>Math.max(.02,...list.map(e=>Math.min(1,range(e.k,e.n)[1])));
 const total=g=>[...g.values()].reduce((a,e)=>({n:a.n+e.n,k:a.k+e.k}),{n:0,k:0});
 
@@ -54,8 +55,8 @@ function draw(){
   const enough=[...g.values()].filter(e=>e.n>=MIN),max=scale(enough);
   $('ladderTitle').textContent=`Players who ${NAME[state.measure]}, by rank${heroName?`: ${heroName}`:''}`;
   const order=S.tiers.map((_,i)=>i).slice(1).reverse().concat(0);
-  $('ladder').innerHTML=[['','All ranks',allRanks]].concat(order.map(t=>[t,S.tiers[t],g.get(t)||{n:0,k:0}]))
-    .map(([key,label,e])=>e.n<MIN?emptyRow(key,label,e.n,String(key)===state.rank):barRow({key,label,e,max,avg:allRanks.n>=MIN?allRanks.k/allRanks.n:null,pressed:String(key)===state.rank})).join('');
+  $('ladder').innerHTML=[['',allRanks]].concat(order.map(t=>[t,g.get(t)||{n:0,k:0}]))
+    .map(([key,e])=>e.n<MIN?emptyRow(key,rankLabel(key),e.n,String(key)===state.rank):barRow({key,label:rankLabel(key),e,max,avg:allRanks.n>=MIN?allRanks.k/allRanks.n:null,pressed:String(key)===state.rank})).join('');
 
   // Words
   const ok=S.cells.map(c=>inRank(c)&&inHero(c));
@@ -90,7 +91,7 @@ function draw(){
   $('heroNote').hidden=!held;$('small').parentElement.hidden=!held;
   $('heroNote').textContent=good.length?`${plural(held,'hero').replace('heros','heroes')} held back: each needs at least ${MIN} players with these filters.`
     :`No hero has the ${MIN} players needed for a fair comparison${rankName?` in ${rankName}`:''} yet. The most so far is ${most}.`;
-  $('heroRows').innerHTML=vis.map(r=>barRow({...r,max:hm,avg,pressed:String(r.key)===state.hero})).join('');
+  $('heroRows').innerHTML=vis.map(r=>barRow({...r,label:`<span>${esc(r.label)}</span>`,max:hm,avg,pressed:String(r.key)===state.hero})).join('');
   $('clearWord').hidden=!wd;$('clearWord').textContent=wd?`Stop filtering by “${shown}”`:'';
 
   for(const b of $('measure').children)b.setAttribute('aria-pressed',b.dataset.m===state.measure);

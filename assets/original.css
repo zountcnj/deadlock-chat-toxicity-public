@@ -1,6 +1,6 @@
 /* Original: theatre-marquee lettering on dark wine red. */
 @import url("https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Limelight&display=swap");
-:root{color-scheme:dark;--bg:#2b1320;--field:#2b1320;--menu:#1d0b15;--hover:#3d1d2e;--line:#5b3347;--ink:#f7e9e6;--soft:#d0b0b8;--on:#f7e9e6;--on-ink:#1d0b15;
+:root{color-scheme:dark;--outline:drop-shadow(0 0 1px #ffffffb0);--bg:#2b1320;--field:#2b1320;--menu:#1d0b15;--hover:#3d1d2e;--line:#5b3347;--ink:#f7e9e6;--soft:#d0b0b8;--on:#f7e9e6;--on-ink:#1d0b15;
   --toxic:#93a81c;--slur:#d6456f;--swear:#9a83e0;--r:6px;--body:"Alegreya Sans","Gill Sans",sans-serif;--display:Limelight,Broadway,Georgia,serif}
 h1,h2{font-weight:400}
 header,#heroes{background:#1d0b15}

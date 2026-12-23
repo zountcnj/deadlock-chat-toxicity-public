@@ -2,7 +2,7 @@
 /* DotGothic16 has clear digits but wide Cyrillic, so it is loaded for Latin only and Pixelify Sans covers the rest. */
 @import url("https://fonts.googleapis.com/css2?family=DotGothic16&display=swap&text=%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%20%E2%80%A2%E2%80%9C%E2%80%9D%E2%80%93%E2%80%99");
 @import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap");
-:root{color-scheme:dark;--bg:#100829;--field:#100829;--menu:#1d1147;--hover:#33207a;--line:#6a4fe0;--ink:#fff8e0;--soft:#bdb0f2;--on:#ffd93b;--on-ink:#1a0d40;
+:root{color-scheme:dark;--outline:drop-shadow(0 0 1px #ffffffb0);--bg:#100829;--field:#100829;--menu:#1d1147;--hover:#33207a;--line:#6a4fe0;--ink:#fff8e0;--soft:#bdb0f2;--on:#ffd93b;--on-ink:#1a0d40;
   --toxic:#93a81c;--slur:#ee3f8f;--swear:#8a7bff;--r:0px;--bar:16px;--tip:0px;--body:DotGothic16,"Pixelify Sans","Courier New",monospace;--display:"Press Start 2P","Courier New",monospace}
 body{font-size:17px;font-variant-ligatures:none;background:
   radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/140px 170px,radial-gradient(circle,#ffd93b 1px,transparent 1.5px) 60px 90px/190px 230px,

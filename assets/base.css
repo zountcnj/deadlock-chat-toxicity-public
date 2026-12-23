@@ -22,7 +22,7 @@ button:hover,select:hover{border-color:var(--soft)}
 .pick button{display:flex;align-items:center;gap:8px;width:196px;padding:0 34px 0 8px;text-align:left;white-space:nowrap;position:relative}
 .pick button::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .pick button span:last-child{overflow:hidden;text-overflow:ellipsis}
-.pick img,.noicon{width:28px;height:28px;flex:none}
+.pick img,.pick .noicon,.name .noicon{width:28px;height:28px;flex:none}
 .pick button .noicon{width:4px}
 .pick ul{position:absolute;right:0;top:calc(100% + 6px);z-index:8;width:240px;max-height:min(60vh,440px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px;list-style:none;color:var(--ink);background:var(--menu);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 32px #0006}
 .pick li{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;border-radius:var(--r);cursor:pointer}
@@ -35,6 +35,7 @@ main section{padding:36px 0}
 .sub{color:var(--soft);margin:6px 0 16px}
 .rows{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:112px minmax(0,1fr) 132px;gap:12px;align-items:center;width:100%;min-height:44px;padding:0 10px;border:0;background:none;text-align:left}
+#ladder .row{grid-template-columns:132px minmax(0,1fr) 132px}.name{display:flex;align-items:center;gap:8px;white-space:nowrap}.name img{flex:none}.name img,.pick img{filter:var(--outline,none)}
 .row:hover,.word:hover{background:var(--hover)}
 .row[aria-pressed=true],.word[aria-pressed=true]{background:var(--hover);box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
 .track{position:relative;height:var(--bar,14px);display:block}
@@ -69,6 +70,8 @@ main section{padding:36px 0}
 @media(max-width:600px){
   .bar{position:relative}
   .row{grid-template-columns:92px minmax(0,1fr) 118px;gap:8px;padding:0 4px}
+  #ladder .row{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:6px 8px 10px}
+  #ladder .row>:nth-child(2){grid-row:2;grid-column:1/-1}
   .pick{flex:1 1 40%;flex-direction:column;align-items:stretch;gap:2px}.pick button{width:100%}
   #rank ul{right:auto;left:0}
   .seg{width:100%}.seg button{flex:1;padding:0 6px}

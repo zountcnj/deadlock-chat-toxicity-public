@@ -1,6 +1,6 @@
 /* Modern: rounded tiles on black under one block of vermilion, with oversized lettering. */
 @import url("https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap");
-:root{color-scheme:dark;--bg:#0c0b0d;--field:#29272c;--menu:#29272c;--hover:#29272c;--line:transparent;--ink:#fbf8f5;--soft:#b3aeb6;--on:#fbf8f5;--on-ink:#0c0b0d;
+:root{color-scheme:dark;--outline:drop-shadow(0 0 1px #ffffffb0);--bg:#0c0b0d;--field:#29272c;--menu:#29272c;--hover:#29272c;--line:transparent;--ink:#fbf8f5;--soft:#b3aeb6;--on:#fbf8f5;--on-ink:#0c0b0d;
   --toxic:#93a81c;--slur:#d6456f;--swear:#9a83e0;--r:22px;--bar:22px;--tip:11px;--body:Onest,"Segoe UI",sans-serif;--display:Unbounded,Onest,sans-serif}
 body{font-size:16px}
 h1{font-weight:800;font-size:clamp(34px,7vw,84px);line-height:1;letter-spacing:-.03em;max-width:none}
