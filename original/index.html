@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deadlock chat toxicity</title>
+<meta name="description" content="Which words Deadlock players use in text chat, and how toxic each rank and hero is.">
+<link rel="stylesheet" href="../assets/base.css?v=fdfce211f3">
+<link rel="stylesheet" href="../assets/original.css?v=fdfce211f3">
+</head>
+<body data-measure="toxic" data-root="../">
+<header><div class="in">
+  <h1 id="headline">Deadlock chat toxicity</h1>
+  <p id="summary"></p>
+  <nav aria-label="Page style">Style: <a href="../">Clean</a> <a href="../modern/">Modern</a> <a href="../retro/">Retro</a> <a href="../old-school/">Old-school</a> <b aria-current="page">Original</b></nav>
+</div></header>
+<div class="bar"><div class="in">
+  <div class="f pick" id="rank"></div>
+  <div class="f pick" id="hero"></div>
+  <div class="seg" role="group" aria-label="What to measure" id="measure">
+    <button data-m="toxic">Toxic</button><button data-m="slur">Slurs</button><button data-m="swear">Swearing</button>
+  </div>
+  <button id="reset" hidden>Clear filters</button>
+</div></div>
+<main>
+<section><div class="in two">
+  <div class="panel">
+    <h2 id="ladderTitle"></h2>
+    <p class="sub">Choose a rank to filter the page.</p>
+    <ul class="rows" id="ladder"></ul>
+  </div>
+  <div class="panel">
+    <h2 id="wordsTitle"></h2>
+    <p class="sub">Choose a word to see which heroes say it.</p>
+    <div class="tools">
+      <label class="f" for="kind">Show <select id="kind"><option value="">All words</option><option value="s">Slurs</option><option value="i">Insults</option><option value="w">Swearing</option></select></label>
+      <label class="check"><input type="checkbox" id="common"> Include common words</label>
+      <label class="check"><input type="checkbox" id="uncensor"> Uncensor slurs</label>
+    </div>
+    <div class="words" id="words"></div>
+    <button id="more" hidden>Show more words</button>
+  </div>
+</div></section>
+<section id="heroes"><div class="in"><div class="panel">
+  <h2 id="heroTitle"></h2>
+  <p class="sub" id="heroSub"></p>
+  <div class="tools">
+    <button id="clearWord" hidden></button>
+    <label class="check"><input type="checkbox" id="small"> Include heroes with too little data</label>
+  </div>
+  <p class="note" id="heroNote" hidden></p>
+  <ul class="rows cols" id="heroRows"></ul>
+</div></div></section>
+<section id="about"><div class="in"><div class="panel">
+  <h2>How to read this</h2>
+  <div><h3>What counts as toxic</h3><p>A player counts as toxic in a match if they sent at least one slur or insult. Swearing alone does not count. Messages are matched against a word list, so jokes between friends are included, and new or misspelled insults are missed.</p></div>
+  <div><h3>Languages</h3><p>The list covers English and Russian best, with common terms in Portuguese, Spanish, Turkish and Chinese. Toxicity in other languages is undercounted.</p></div>
+  <div><h3>How sure the numbers are</h3><p>The thin line across a bar is the likely range (95% confidence). The dotted line is the average for the current filters. Anything based on fewer than <span class="min"></span> players is held back.</p></div>
+  <div><h3>Where the chat comes from</h3><p>Text chat from ranked match replays, through the community-run Deadlock API. Voice chat is not included. Rarer ranks are collected first, so “all ranks” does not mirror the real player base.</p></div>
+  <div><h3>What is a player here</h3><p>Each person in each match is counted once. Someone who appears in several matches counts several times. “No rank” means the player had no rank yet.</p></div>
+  <div><h3>Privacy</h3><p>Only totals are published. No names or messages are included, and ordinary words appear only once <span id="speakers"></span> players have used them.</p></div>
+</div></div></section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="../assets/stats.js?v=fdfce211f3"></script>
+<script src="../assets/app.js?v=fdfce211f3"></script>
+</body>
+</html>
