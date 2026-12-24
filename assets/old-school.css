@@ -36,7 +36,7 @@ select,.pick button{background:#fff;box-shadow:var(--sunk)}
 .note{background:#ffffe1;border:1px solid #000;margin-top:4px}
 #tip{background:#ffffe1;color:#000;border:1px solid #000}
 .tools{padding-top:4px}
-#about .panel{row-gap:14px}#about h2{margin:0}
+#about details{margin-inline:0}#about .panel{padding-bottom:4px}.facts{row-gap:14px;padding:14px 14px 12px}
 #more{margin-top:14px}
 @media(max-width:1230px){header .in{margin-inline:clamp(16px,3vw,32px)}}
 @media(max-width:860px){.two{gap:20px}}
