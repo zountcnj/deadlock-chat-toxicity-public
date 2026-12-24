@@ -154,6 +154,10 @@ const heroPick=pick('hero','Hero',[{value:'',label:'All heroes'}].concat(Object.
 // The page holds plain links to the other styles; this turns them into a menu.
 const styles=[...$('style').children].map(e=>({value:e.getAttribute('href')||'',label:e.textContent}));
 pick('style','Style',styles,v=>{location.href=v}).set('');
+// Dark mode: only the clean style shows the button. The choice is remembered on this device.
+const dark=$('dark'),rootClass=document.documentElement.classList;
+dark.setAttribute('aria-pressed',rootClass.contains('dark'));
+dark.onclick=()=>{const on=rootClass.toggle('dark');dark.setAttribute('aria-pressed',on);try{on?localStorage.setItem('deadlock-chat-dark','1'):localStorage.removeItem('deadlock-chat-dark')}catch{}};
 for(const e of document.querySelectorAll('.min'))e.textContent=MIN;
 $('speakers').textContent=S.minSpeakers;
 $('kind').onchange=e=>set({kind:e.target.value,shown:PAGE});

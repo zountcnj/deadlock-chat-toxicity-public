@@ -1,24 +1,27 @@
 /* Clean: white space, hairlines and one typeface. */
 @import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap");
-:root{color-scheme:light;--bg:#fff;--field:#fff;--menu:#fff;--hover:#f5f5f4;--line:#dededc;--ink:#161616;--soft:#666663;--on:#161616;--on-ink:#fff;
+:root{color-scheme:light;--bg:#fff;--field:#fff;--menu:#fff;--hover:#f5f5f4;--line:#dededc;--ink:#161616;--soft:#666663;--faint:#c9c9c6;--mute:#b4b4b0;--row:#efefed;--glass:#fffffff2;--on:#161616;--on-ink:#fff;
   --toxic:#7b9400;--slur:#c9265c;--swear:#6a5be0;--r:8px;--bar:8px;--tip:4px;--body:"Golos Text","Helvetica Neue",sans-serif;--display:var(--body)}
+:root.dark{color-scheme:dark;--bg:#141414;--field:#141414;--menu:#1e1e1e;--hover:#222221;--line:#383836;--ink:#ededeb;--soft:#a6a6a2;--on:#ededeb;--on-ink:#141414;
+  --faint:#4d4d4a;--mute:#6f6f6b;--row:#262625;--glass:#141414f2;--outline:drop-shadow(0 0 1px #ffffffb0);--toxic:#93a81c;--slur:#d6456f;--swear:#9a83e0}
+#dark{display:block}#dark[aria-pressed=true]{background:var(--on);color:var(--on-ink);border-color:var(--on)}
 body{font-size:16px}
 .in{max-width:1120px}
 h1{font-weight:500;font-size:clamp(32px,4.6vw,48px);letter-spacing:-.025em;max-width:22ch}
 h2{font-weight:500;font-size:22px;letter-spacing:-.01em}h3{font-weight:600;font-size:16px}
 header{padding:clamp(40px,8vw,96px) 0 32px}
 header p{font-size:17px}
-.bar{background:#fffffff2;border-bottom:1px solid var(--line)}
+.bar{background:var(--glass);border-bottom:1px solid var(--line)}
 main section{padding:clamp(36px,5vw,64px) 0}
 .two{gap:72px}
 #heroes .panel,#about .panel{border-top:1px solid var(--line);padding-top:clamp(32px,5vw,56px)}
 main #heroes,main #about{padding-top:0}
-.row{border-bottom:1px solid #efefed;padding-inline:4px}
+.row{border-bottom:1px solid var(--row);padding-inline:4px}
 .row[aria-pressed=true],.word[aria-pressed=true]{box-shadow:none;background:var(--hover);font-weight:600}
-.word{border-radius:var(--r)}.word .t{font-weight:500}.word i{height:2px;background:#c9c9c6}
+.word{border-radius:var(--r)}.word .t{font-weight:500}.word i{height:2px;background:var(--faint)}
 .track b{top:calc(100% + 3px);height:1px;opacity:.55}
-.track u{border-left:1px solid #a5a5a1}
+.track u{border-left:1px solid var(--mute)}
 .pick ul{box-shadow:0 10px 30px #0000001a}
 @media(max-width:860px){.two{gap:56px}}
-:is(.col,.legend) i:not(.s,.i,.w){background:#b4b4b0}
+:is(.col,.legend) i:not(.s,.i,.w){background:var(--mute)}
 .col .t{font-weight:500}.col[aria-pressed=true]{box-shadow:none}

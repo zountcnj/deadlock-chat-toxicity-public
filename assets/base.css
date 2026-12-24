@@ -11,7 +11,7 @@ header{padding:36px 0 28px}
 header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px}
 header h1{grid-area:var(--top,1)/1}header p{grid-column:1/-1}
 header p{color:var(--soft);font-size:18px}
-header nav{grid-area:var(--top,1)/2;align-self:start}nav>a,nav>b{display:none}
+.look{grid-area:var(--top,1)/2;align-self:start;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px}#dark{display:none}nav>a,nav>b{display:none}
 .bar{position:sticky;top:0;z-index:5}
 .bar>.in{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:10px}
 .f{display:flex;gap:8px;align-items:center;color:var(--soft)}
@@ -86,7 +86,7 @@ summary:hover h2{text-decoration:underline;text-underline-offset:.2em;text-decor
   .bar{position:relative}
   .row{column-gap:6px;padding-inline:4px}.val{font-size:14px}.val small{font-size:13px}.name{gap:6px}
   .pick{flex:1 1 40%;flex-direction:column;align-items:stretch;gap:2px}.pick button{width:100%}
-  header .in{grid-template-columns:minmax(0,1fr)}header .in>*{grid-area:auto}header nav{justify-self:end}
+  header .in{grid-template-columns:minmax(0,1fr)}header .in>*{grid-area:auto}.look{justify-self:end}
   #style{flex-direction:row;align-items:center;gap:8px}#style button{width:142px}
   #rank ul{right:auto;left:0}
   .seg{width:100%}.seg button{flex:1;padding:0 6px}
