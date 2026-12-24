@@ -30,10 +30,10 @@ const inRank=c=>state.rank===''||c[F.tier]===+state.rank, inHero=c=>state.hero==
 
 const nameWithIcon=(name,file)=>`<span class="name">${file?`<img src="${ROOT}assets/icons/${file}.webp" alt="" width="28" height="28">`:'<span class="noicon"></span>'}${esc(name)}</span>`;
 const rankLabel=key=>key===''?nameWithIcon('All ranks',''):nameWithIcon(S.tiers[key],icon('ranks',key));
-function barRow({key,label,e,max,avg,pressed}){
+function barRow({key,label,e,max,avg,pressed,counts}){
   const thin=e.n<MIN,p=e.n?e.k/e.n:0,[lo,hi]=e.n?range(e.k,e.n):[0,0],w=x=>Math.min(100,x/max*100);
   const tip=`${num(e.k)} of ${plural(e.n,'player')}. Likely range ${pct(lo)} to ${pct(hi)}.`;
-  return `<li><button class="row${thin?' thin':''}" data-key="${esc(key)}" aria-pressed="${pressed}" data-tip="${esc(tip)}">${label}<span class="track"><i style="width:${w(p)}%"></i><b style="left:${w(lo)}%;width:${w(hi)-w(lo)}%"></b>${avg==null?'':`<u style="left:${w(avg)}%"></u>`}</span><span class="val">${pct(p)} <small>of ${num(e.n)}</small></span></button></li>`;
+  return `<li><button class="row${thin?' thin':''}" data-key="${esc(key)}" aria-pressed="${pressed}" data-tip="${esc(tip)}">${label}<span class="track"><i style="width:${w(p)}%"></i><b style="left:${w(lo)}%;width:${w(hi)-w(lo)}%"></b>${avg==null?'':`<u style="left:${w(avg)}%"></u>`}</span><span class="val">${counts?`${num(e.k)} <small>out of ${num(e.n)}</small> (${pct(p).replace('.0%','%')})`:`${pct(p)} <small>of ${num(e.n)}</small>`}</span></button></li>`;
 }
 function barCol({key,label,e,max,avg,pressed}){
   const p=e.k/e.n,[lo,hi]=range(e.k,e.n),y=x=>Math.min(100,x/max*100);
@@ -62,7 +62,7 @@ function draw(){
   $('ladderTitle').textContent=`Players who ${NAME[state.measure]}, by rank${heroName?`: ${heroName}`:''}`;
   const order=S.tiers.map((_,i)=>i).slice(1).reverse().concat(0);
   $('ladder').innerHTML=[['',allRanks]].concat(order.map(t=>[t,g.get(t)||{n:0,k:0}]))
-    .map(([key,e])=>e.n<MIN?emptyRow(key,rankLabel(key),e.n,String(key)===state.rank):barRow({key,label:rankLabel(key),e,max,avg:allRanks.n>=MIN?allRanks.k/allRanks.n:null,pressed:String(key)===state.rank})).join('');
+    .map(([key,e])=>e.n<MIN?emptyRow(key,rankLabel(key),e.n,String(key)===state.rank):barRow({key,label:rankLabel(key),e,counts:true,max,avg:allRanks.n>=MIN?allRanks.k/allRanks.n:null,pressed:String(key)===state.rank})).join('');
 
   // Words
   const ok=S.cells.map(c=>inRank(c)&&inHero(c));
