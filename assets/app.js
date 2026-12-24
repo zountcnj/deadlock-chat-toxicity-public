@@ -5,7 +5,7 @@ const S=window.DEADLOCK_STATS, ROOT=document.body.dataset.root, $=id=>document.g
 const F=Object.fromEntries(S.cellFields.map((f,i)=>[f,i]));
 const NAME={toxic:'sent a toxic message',slur:'used a slur',swear:'swore'};
 const KIND={s:'slur',i:'insult',w:'swearing'};
-const state={rank:'',hero:'',measure:'toxic',word:'',kind:'',common:false,uncensor:false,small:false,view:'list',shown:PAGE};
+const state={rank:'',hero:'',measure:'toxic',word:'',kind:'',common:false,uncensor:false,small:false,view:'list',heroView:'list',shown:PAGE};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=n=>n.toLocaleString('en');
 const plural=(n,w)=>num(n)+' '+w+(n===1?'':'s');
@@ -35,11 +35,16 @@ function barRow({key,label,e,max,avg,pressed}){
   const tip=`${num(e.k)} of ${plural(e.n,'player')}. Likely range ${pct(lo)} to ${pct(hi)}.`;
   return `<li><button class="row${thin?' thin':''}" data-key="${esc(key)}" aria-pressed="${pressed}" data-tip="${esc(tip)}">${label}<span class="track"><i style="width:${w(p)}%"></i><b style="left:${w(lo)}%;width:${w(hi)-w(lo)}%"></b>${avg==null?'':`<u style="left:${w(avg)}%"></u>`}</span><span class="val">${pct(p)} <small>of ${num(e.n)}</small></span></button></li>`;
 }
+function barCol({key,label,e,max,avg,pressed}){
+  const p=e.k/e.n,[lo,hi]=range(e.k,e.n),y=x=>Math.min(100,x/max*100);
+  const tip=`${label}: ${num(e.k)} of ${plural(e.n,'player')} (${pct(p)}). Likely range ${pct(lo)} to ${pct(hi)}.`,file=icon('heroes',key);
+  return `<li><button class="col${e.n<MIN?' thin':''}" data-key="${esc(key)}" aria-pressed="${pressed}" data-tip="${esc(tip)}"><span class="plot"><i style="height:${y(p)}%"></i><b style="bottom:${y(lo)}%;height:${y(hi)-y(lo)}%"></b><u style="bottom:${y(avg)}%"></u></span><span class="n">${pct(p)}</span>${file?`<img src="${ROOT}assets/icons/${file}.webp" alt="" width="28" height="28">`:'<span class="noicon"></span>'}<span class="t">${esc(label)}</span></button></li>`;
+}
 const emptyRow=(key,label,n,pressed)=>`<li><button class="row" data-key="${esc(key)}" aria-pressed="${pressed}" data-tip="Needs ${MIN} players">${label}<span class="none">Not enough data yet</span><span class="val"><small>${plural(n,'player')}</small></span></button></li>`;
 const scale=list=>Math.max(.02,...list.map(e=>Math.min(1,range(e.k,e.n)[1])));
 const total=g=>[...g.values()].reduce((a,e)=>({n:a.n+e.n,k:a.k+e.k}),{n:0,k:0});
 
-let lastFilters='';
+let lastFilters='',lastHeroFilters='';
 function draw(){
   document.body.dataset.measure=state.measure;
   const rankName=state.rank===''?'':S.tiers[state.rank], heroName=state.hero===''?'':S.heroes[state.hero];
@@ -92,7 +97,12 @@ function draw(){
   $('heroNote').hidden=!held;$('small').parentElement.hidden=!held;
   $('heroNote').textContent=good.length?`${plural(held,'hero').replace('heros','heroes')} held back: each needs at least ${MIN} players with these filters.`
     :`No hero has the ${MIN} players needed for a fair comparison${rankName?` in ${rankName}`:''} yet. The most so far is ${most}.`;
-  $('heroRows').innerHTML=vis.map(r=>barRow({...r,label:nameWithIcon(r.label,icon('heroes',r.key)),max:hm,avg,pressed:String(r.key)===state.hero})).join('');
+  const heroBox=$('heroRows'),cols=state.heroView==='hist'&&vis.length>0,heroFilters=[state.rank,state.measure,state.word,state.small,state.heroView].join();
+  heroBox.className=cols?'hist':'rows cols';
+  heroBox.innerHTML=vis.map(r=>{const o={...r,max:hm,avg,pressed:String(r.key)===state.hero};return cols?barCol(o):barRow({...o,label:nameWithIcon(r.label,icon('heroes',r.key))})}).join('');
+  if(heroFilters!==lastHeroFilters){heroBox.scrollLeft=0;lastHeroFilters=heroFilters}
+  $('heroScrollHint').hidden=!cols||heroBox.scrollWidth<=heroBox.clientWidth;
+  for(const b of $('heroView').children)b.setAttribute('aria-pressed',b.dataset.v===state.heroView);
   $('clearWord').hidden=!wd;$('clearWord').textContent=wd?`Stop filtering by “${shown}”`:'';
 
   for(const b of $('measure').children)b.setAttribute('aria-pressed',b.dataset.m===state.measure);
@@ -147,6 +157,7 @@ $('kind').onchange=e=>set({kind:e.target.value,shown:PAGE});
 for(const c of['common','uncensor','small'])$(c).onchange=e=>set({[c]:e.target.checked});
 $('measure').onclick=e=>{const m=e.target.dataset.m;if(m)set({measure:m,word:''})};
 $('view').onclick=e=>{const v=e.target.dataset.v;if(v)set({view:v})};
+$('heroView').onclick=e=>{const v=e.target.dataset.v;if(v)set({heroView:v})};
 $('reset').onclick=()=>set({rank:'',hero:'',shown:PAGE});
 $('more').onclick=()=>set({shown:state.shown+PAGE});
 $('clearWord').onclick=()=>set({word:''});
