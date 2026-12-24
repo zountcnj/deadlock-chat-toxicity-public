@@ -8,7 +8,6 @@ h1{font-weight:500;font-size:clamp(32px,4.6vw,48px);letter-spacing:-.025em;max-w
 h2{font-weight:500;font-size:22px;letter-spacing:-.01em}h3{font-weight:600;font-size:16px}
 header{padding:clamp(40px,8vw,96px) 0 32px}
 header p{font-size:17px}
-nav{color:var(--soft);font-size:15px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav b{color:var(--ink);font-weight:600}
 .bar{background:#fffffff2;border-bottom:1px solid var(--line)}
 main section{padding:clamp(36px,5vw,64px) 0}
 .two{gap:72px}

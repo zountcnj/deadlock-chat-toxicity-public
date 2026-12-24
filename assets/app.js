@@ -151,6 +151,9 @@ function pick(id,label,items,onPick){
 const icon=(kind,id)=>S.icons[kind].includes(+id)?`${kind}/${id}`:'';
 const rankPick=pick('rank','Rank',[{value:'',label:'All ranks'}].concat(S.tiers.map((t,i)=>({value:String(i),label:t,icon:icon('ranks',i)})).slice(1),[{value:'0',label:S.tiers[0],icon:icon('ranks',0)}]),v=>set({rank:v,shown:PAGE}));
 const heroPick=pick('hero','Hero',[{value:'',label:'All heroes'}].concat(Object.entries(S.heroes).sort((a,b)=>a[1].localeCompare(b[1])).map(([i,n])=>({value:i,label:n,icon:icon('heroes',i)}))),v=>set({hero:v,shown:PAGE}));
+// The page holds plain links to the other styles; this turns them into a menu.
+const styles=[...$('style').children].map(e=>({value:e.getAttribute('href')||'',label:e.textContent}));
+pick('style','Style',styles,v=>{location.href=v}).set('');
 for(const e of document.querySelectorAll('.min'))e.textContent=MIN;
 $('speakers').textContent=S.minSpeakers;
 $('kind').onchange=e=>set({kind:e.target.value,shown:PAGE});

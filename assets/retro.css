@@ -12,9 +12,8 @@ h1,h2{font-weight:400;line-height:1.5}
 h1{font-size:clamp(20px,3.5vw,38px);max-width:26ch;margin-inline:auto;color:#ffd93b;text-shadow:4px 4px 0 #ee3f8f}
 h2{font-size:clamp(14px,1.7vw,18px);color:#ffd93b}
 h3{color:#ff8fc0}
-header{padding:52px 0 32px;text-align:center}
-header p{margin-inline:auto}nav{justify-content:center}
-nav b{color:#ffd93b}nav b::before{content:"▶";margin-right:6px;font-size:13px}
+header{padding:20px 0 32px;text-align:center}header .in{grid-template-columns:minmax(0,1fr)}header .in>*{grid-area:auto}header nav{justify-self:end}
+header p{margin-inline:auto}
 .bar{background:#1d1147;border-block:4px solid var(--line)}
 .bar>.in{justify-content:center}
 select,button{border-width:2px}
