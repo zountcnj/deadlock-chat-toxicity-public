@@ -1,0 +1,100 @@
+name: Collect chat and update the site
+
+# Runs here because GitHub does not charge minutes for public repositories. The code and the raw chat
+# stay in a private repository; only finished pages, which hold totals, are committed here.
+# This repository's logs are public, so no step may print chat.
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'   # every 2 hours (UTC)
+  workflow_dispatch:
+    inputs:
+      site_only:
+        description: Update the website without collecting new chat
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # commits the finished pages
+  pages: write      # asks GitHub Pages to publish them
+
+# Collecting runs one at a time. Site-only updates do not wait for it.
+concurrency:
+  group: ${{ inputs.site_only && 'site' || 'collect' }}
+  cancel-in-progress: false
+
+env:
+  TRACKER: zountcnj/deadlock-toxicity-tracker
+  GIT_AUTHOR_NAME: github-actions[bot]
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: github-actions[bot]
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check for the token
+        id: key
+        # TRACKER_TOKEN is a fine-grained token that can read and write only the private repository.
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::TRACKER_TOKEN is not set, so nothing was collected."; exit; fi
+          test "$(gh api "repos/$TRACKER" --jq .private)" = true || { echo "::error::$TRACKER must be private: it holds raw chat."; exit 1; }
+          echo "present=true" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.TRACKER_TOKEN }}
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.present == 'true'
+        with:
+          repository: ${{ env.TRACKER }}
+          token: ${{ secrets.TRACKER_TOKEN }}
+          path: tracker
+      - uses: actions/setup-node@v7
+        if: steps.key.outputs.present == 'true'
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm test
+        if: steps.key.outputs.present == 'true'
+        working-directory: tracker
+      - id: restore
+        if: steps.key.outputs.present == 'true'
+        run: scripts/db-branch.sh restore
+        working-directory: tracker
+      - name: Collect
+        if: steps.key.outputs.present == 'true' && !inputs.site_only
+        run: npm run -s collect -- --minutes 30
+        working-directory: tracker
+        env:
+          DEADLOCK_API_KEY: ${{ secrets.DEADLOCK_API_KEY }}
+      - name: Save
+        if: ${{ !cancelled() && !inputs.site_only && steps.restore.outcome == 'success' }}
+        run: scripts/db-branch.sh save
+        working-directory: tracker
+      - name: Build website
+        if: steps.key.outputs.present == 'true'
+        # The page design may have changed while collecting, so use the newest.
+        run: git pull -q --ff-only && npm run build
+        working-directory: tracker
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.present == 'true'
+        with:
+          path: site
+      - name: Update website
+        if: steps.key.outputs.present == 'true'
+        # Only the finished pages are copied. The database and code stay in the private repository.
+        run: |
+          test -s ../tracker/dist/index.html
+          # Replace everything except the repository's own files, so removed pages do not linger.
+          git ls-files -z | grep -zvxE 'README\.md|\.nojekyll|CNAME|\.github/.*' | xargs -0r rm -f --
+          cp -r ../tracker/dist/. .
+          git add -A
+          git diff --cached --quiet && { echo "No change."; exit; }
+          git commit -q -m "Update statistics"
+          git push -q
+          # Commits made with the built-in token do not publish on their own.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
