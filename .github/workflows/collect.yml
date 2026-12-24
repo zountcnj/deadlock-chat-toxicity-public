@@ -6,7 +6,9 @@ name: Collect chat and update the site
 
 on:
   schedule:
-    - cron: '17 */2 * * *'   # every 2 hours (UTC)
+    # GitHub starts scheduled jobs hours late or skips them, so there are far more start times than needed.
+    # The first step stops the job if chat was saved recently, which gives one collection about every 2 hours.
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       site_only:
@@ -35,15 +37,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Check for the token
+      - name: Check the token and the last collection
         id: key
         # TRACKER_TOKEN is a fine-grained token that can read and write only the private repository.
         run: |
           if [ -z "$GH_TOKEN" ]; then echo "::warning::TRACKER_TOKEN is not set, so nothing was collected."; exit; fi
           test "$(gh api "repos/$TRACKER" --jq .private)" = true || { echo "::error::$TRACKER must be private: it holds raw chat."; exit 1; }
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            # If the time cannot be read, collect anyway.
+            saved=$(gh api "repos/$TRACKER/commits/data" --jq .commit.committer.date) && saved=$(date -d "$saved" +%s) || saved=0
+            age=$(( ($(date +%s) - saved) / 60 ))
+            if [ "$age" -lt "$MIN_GAP" ]; then echo "::notice::Chat was saved $age minutes ago, so there is nothing to do yet."; exit; fi
+          fi
           echo "present=true" >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ secrets.TRACKER_TOKEN }}
+          MIN_GAP: 80   # minutes since the last save
       - uses: actions/checkout@v7
         if: steps.key.outputs.present == 'true'
         with:
