@@ -6,3 +6,5 @@ h1,h2{font-weight:400}
 header,#heroes{background:#1d0b15}
 .bar{background:#3d1d2e;border-block:1px solid var(--line)}
 .row,.word{border-radius:var(--r)}
+header{padding-top:60px}
+@media(max-width:600px){header{padding-top:28px}}

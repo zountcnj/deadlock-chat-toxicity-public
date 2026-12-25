@@ -10,9 +10,15 @@ p{margin:0;max-width:66ch}a{color:inherit}
 header{padding:36px 0 28px}
 header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px}
 header h1{grid-area:var(--top,1)/1}header h2,header p{grid-column:1/-1}
-.logo{flex:none;width:2.1em;height:2.1em;background:currentColor;-webkit-mask:url(icons/logo.svg) center/contain no-repeat;mask:url(icons/logo.svg) center/contain no-repeat}
+.logo{flex:none;width:28px;height:28px;background:currentColor;-webkit-mask:url(icons/logo.svg) center/contain no-repeat;mask:url(icons/logo.svg) center/contain no-repeat}
 #headline{margin-top:20px}
-.name .logo{width:28px;height:28px}
+/* The title logo is pixel art, so --px (one art pixel) must be whole. The image holds 12 frames of 48x48, then a still one.
+   The wheel is 36 pixels wide; the bubbles above it stick out of the box. */
+.sprite{--px:4px;flex:none;position:relative;width:calc(36*var(--px));height:calc(36*var(--px))}
+.sprite::before{content:"";position:absolute;left:calc(-6*var(--px));top:calc(-10*var(--px));width:calc(48*var(--px));height:calc(48*var(--px));background:url(icons/logo-toxic.png) calc(-576*var(--px)) 0/auto 100% no-repeat;image-rendering:pixelated}
+@media(prefers-reduced-motion:no-preference){.sprite::before{animation:bubble 1.7s steps(12) infinite}}
+@keyframes bubble{from{background-position-x:0}to{background-position-x:calc(-576*var(--px))}}
+@media(max-width:860px){.sprite{--px:3px}}
 header p{color:var(--soft);font-size:18px}
 .look{grid-area:var(--top,1)/2;align-self:start;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px}#dark{display:none}nav>a,nav>b{display:none}
 .bar{position:sticky;top:0;z-index:5}
@@ -89,7 +95,7 @@ summary:hover h2{text-decoration:underline;text-underline-offset:.2em;text-decor
   .bar{position:relative}
   .row{column-gap:6px;padding-inline:4px}.val{font-size:14px}.val small{font-size:13px}.name{gap:6px}
   .pick{flex:1 1 40%;flex-direction:column;align-items:stretch;gap:2px}.pick button{width:100%}
-  header .in{grid-template-columns:minmax(0,1fr)}h1{margin-top:12px}header .in>*{grid-area:auto}.look{justify-self:end}
+  header .in{grid-template-columns:minmax(0,1fr)}h1{margin-top:20px}.sprite{--px:2px}header .in>*{grid-area:auto}.look{justify-self:end}
   #style{flex-direction:row;align-items:center;gap:8px}#style button{width:142px}
   #rank ul{right:auto;left:0}
   .seg{width:100%}.seg button{flex:1;padding:0 6px}
