@@ -2,7 +2,7 @@
 
 Which words Deadlock players use in text chat, and how toxic each rank and hero is.
 
-**Website:** <https://zountcnj.github.io/deadlock-chat-toxicity-public/>
+**Website:** <https://deadlock.nicholaszou.com/>
 
 The pages are generated and updated automatically (`.github/workflows/collect.yml`), so edits to them are
 overwritten. They contain totals only, with no player names or messages, but they do list offensive words. Data comes from ranked matches
