@@ -12,6 +12,7 @@ header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px}
 header h1{grid-area:var(--top,1)/1}header h2,header p{grid-column:1/-1}
 .logo{flex:none;width:2.1em;height:2.1em;background:currentColor;-webkit-mask:url(icons/logo.svg) center/contain no-repeat;mask:url(icons/logo.svg) center/contain no-repeat}
 #headline{margin-top:20px}
+.name .logo{width:28px;height:28px}
 header p{color:var(--soft);font-size:18px}
 .look{grid-area:var(--top,1)/2;align-self:start;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px}#dark{display:none}nav>a,nav>b{display:none}
 .bar{position:sticky;top:0;z-index:5}

@@ -14,7 +14,7 @@ const mask=(w,k)=>k==='s'&&!state.uncensor?[...w][0]+'•'.repeat(Math.max(2,[..
 const wordOf=new Map(S.words.map(w=>[w[0],w]));
 
 // Wilson interval: stays sensible for small samples and rates near zero.
-const range=(k,n,z=1.96)=>{const p=k/n,d=1+z*z/n,c=p+z*z/(2*n),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[Math.max(0,(c-h)/d),Math.min(1,(c+h)/d)]};
+const range=(k,n)=>{const z=1.96,p=k/n,d=1+z*z/n,c=p+z*z/(2*n),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[Math.max(0,(c-h)/d),Math.min(1,(c+h)/d)]};
 
 // Number of players per cell who match the current measure, or said the chosen word.
 function hits(useWord){
@@ -29,7 +29,7 @@ function group(by,h,keep){
 const inRank=c=>state.rank===''||c[F.tier]===+state.rank, inHero=c=>state.hero===''||c[F.hero]===+state.hero;
 
 const nameWithIcon=(name,file)=>`<span class="name">${file?`<img src="${ROOT}assets/icons/${file}.webp" alt="" width="28" height="28">`:'<span class="noicon"></span>'}${esc(name)}</span>`;
-const rankLabel=key=>key===''?nameWithIcon('All ranks',''):nameWithIcon(S.tiers[key],icon('ranks',key));
+const rankLabel=key=>key===''?'<span class="name"><span class="logo"></span>All ranks</span>':nameWithIcon(S.tiers[key],icon('ranks',key));
 function barRow({key,label,e,max,avg,pressed}){
   const thin=e.n<MIN,p=e.n?e.k/e.n:0,[lo,hi]=e.n?range(e.k,e.n):[0,0],w=x=>Math.min(100,x/max*100);
   const tip=`${num(e.k)} of ${plural(e.n,'player')}. Likely range ${pct(lo)} to ${pct(hi)}.`;
@@ -88,11 +88,7 @@ function draw(){
   const hg=group(c=>c[F.hero],hits(true),inRank),avgE=total(hg),avg=avgE.n?avgE.k/avgE.n:0;
   const rows=[...hg].map(([key,e])=>({key,label:S.heroes[key],e})).sort((a,b)=>b.e.k/b.e.n-a.e.k/a.e.n||b.e.n-a.e.n);
   const good=rows.filter(r=>r.e.n>=MIN),vis=state.small?rows:good,hm=vis.length?scale(vis.map(r=>r.e)):1;
-  $('heroTitle').textContent=`Which heroes ${wd?`say “${shown}”`:{toxic:'are most toxic',slur:'use slurs',swear:'swear'}[state.measure]}${rankName?` in ${rankName}`:''}`;
-  // Stricter than the drawn 95% range: with about 40 heroes, 95% would name one or two by luck alone.
-  const above=good.filter(r=>range(r.e.k,r.e.n,3)[0]>avg);
-  $('heroSub').textContent=good.length?`Share of players on each hero. The average is ${pct(avg)}. `+(above.length?`Clearly above it: ${above.map(r=>r.label).join(', ')}.`:'No hero is clearly above it so far; the gaps could be chance.'):'';
-  $('heroSub').hidden=!good.length;
+  $('heroTitle').textContent=`Which heroes ${wd?`say “${shown}”`:{toxic:'are the most toxic',slur:'use slurs',swear:'swear'}[state.measure]}${rankName?` in ${rankName}`:''}?`;
   const held=rows.length-good.length,most=rows.reduce((a,r)=>Math.max(a,r.e.n),0);
   $('heroNote').hidden=!held;$('small').parentElement.hidden=!held;
   $('heroNote').textContent=good.length?`${plural(held,'hero').replace('heros','heroes')} held back: each needs at least ${MIN} players with these filters.`
