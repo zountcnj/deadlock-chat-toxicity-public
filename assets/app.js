@@ -9,7 +9,11 @@ const state={rank:'',hero:'',measure:'toxic',word:'',kind:'',common:false,uncens
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const num=n=>n.toLocaleString('en');
 const plural=(n,w)=>num(n)+' '+w+(n===1?'':'s');
-const pct=x=>x===0?'0%':x<.01?'<1%':(x<.1?(x*100).toFixed(1):Math.round(x*100))+'%';
+// Slurs are rare, with most rates below 1%, so they get two decimals.
+const pct=x=>{
+  const places=state.measure==='slur'?2:1,least=places===2?.0001:.01;
+  return x===0?'0%':x<least?`<${least*100}%`:(x<.1?(x*100).toFixed(places):Math.round(x*100))+'%';
+};
 const mask=(w,k)=>k==='s'&&!state.uncensor?[...w][0]+'•'.repeat(Math.max(2,[...w].length-1)):w;
 const wordOf=new Map(S.words.map(w=>[w[0],w]));
 
